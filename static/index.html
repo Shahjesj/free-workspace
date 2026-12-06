@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Workspace — pages, tasks &amp; tables, free forever</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">✦ Free Workspace</div>
+    <div class="search-box"><input id="searchInput" placeholder="🔍 Search pages, blocks, tasks…" oninput="doSearch(this.value)"></div>
+    <div id="searchResults" class="search-results"></div>
+    <div class="side-label">PAGES <button class="mini-btn" onclick="newPage()">+ New</button></div>
+    <ul id="pageTree" class="page-tree"></ul>
+    <div class="side-label">TEMPLATES</div>
+    <div id="templateList" class="templates"></div>
+    <div class="side-label">VIEWS</div>
+    <button class="view-btn" onclick="showKanban()">📋 Kanban board</button>
+    <button class="view-btn" onclick="showTables()">🗂️ Databases</button>
+    <div class="side-foot">100% free · runs locally · no account</div>
+  </aside>
+  <main class="main">
+    <div id="editorView">
+      <div class="page-head">
+        <span id="pageIcon" class="page-icon">📄</span>
+        <input id="pageTitle" class="page-title" placeholder="Untitled" onchange="renamePage()">
+        <input id="pageTags" class="tags-input" placeholder="tags, comma separated" onchange="saveTags()">
+      </div>
+      <div class="toolbar">
+        <span>Add block:</span>
+        <button onclick="addBlock('h1')">H1</button><button onclick="addBlock('h2')">H2</button>
+        <button onclick="addBlock('text')">Text</button><button onclick="addBlock('todo')">☐ Todo</button>
+        <button onclick="addBlock('bullet')">• Bullet</button><button onclick="addBlock('numbered')">1. List</button>
+        <button onclick="addBlock('quote')">Quote</button><button onclick="addBlock('code')">Code</button>
+        <button onclick="addBlock('divider')">— Divider</button>
+        <button class="export-btn" onclick="exportPage('markdown')">⬇ Markdown</button>
+        <button class="export-btn" onclick="exportPage('pdf')">⬇ PDF</button>
+      </div>
+      <div id="blocks" class="blocks"></div>
+      <p class="hint">Tip: click any block to edit it. Check a todo box to tick it off.</p>
+    </div>
+    <div id="kanbanView" class="hidden">
+      <h2>📋 Kanban board</h2>
+      <div class="kanban-form">
+        <input id="taskTitle" placeholder="New task…">
+        <select id="taskPriority"><option>low</option><option selected>medium</option><option>high</option></select>
+        <input id="taskDue" type="date">
+        <button onclick="addTask()">Add task</button>
+      </div>
+      <div id="kanbanBoard" class="kanban"></div>
+    </div>
+    <div id="tablesView" class="hidden">
+      <h2>🗂️ Databases</h2>
+      <div id="tablesList"></div>
+    </div>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
